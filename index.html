@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Квиз по оценке бизнеса</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-orb orb-one"></div>
+  <div class="bg-orb orb-two"></div>
+  <div class="bg-grid"></div>
+
+  <main class="app-shell">
+    <section class="hero">
+      <p class="eyebrow">Квиз по оценке бизнеса в РК</p>
+      <h1>Проверь себя по вопросам из <span>test.txt</span></h1>
+      <p class="lead">
+        Вопросы и варианты перемешиваются при каждом запуске. После выбора ответ
+        сразу подсвечивается, а в конце показывается общий результат.
+      </p>
+      <div class="stats">
+        <div class="stat-card">
+          <span class="stat-label">Вопросов</span>
+          <strong id="totalQuestions">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Верных</span>
+          <strong id="scoreLive">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Прогресс</span>
+          <strong id="progressLive">0%</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="quiz-card" id="quizView">
+      <div class="quiz-head">
+        <div>
+          <p class="mini-label">Текущий вопрос</p>
+          <h2 id="questionIndex">Вопрос 1</h2>
+        </div>
+        <div class="progress-pill" id="progressPill">0 / 0</div>
+      </div>
+
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <p class="question-text" id="questionText">Загрузка вопросов…</p>
+      <div class="options-grid" id="optionsGrid"></div>
+    </section>
+
+    <section class="result-card hidden" id="resultView">
+      <p class="mini-label">Результат</p>
+      <h2>Тест завершен</h2>
+      <p class="result-score" id="resultScore">0 из 0</p>
+      <p class="result-note" id="resultNote"></p>
+      <button class="restart-btn" id="restartBtn" type="button">Начать сначала</button>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
